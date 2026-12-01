@@ -7,8 +7,8 @@
     <meta name="description" content="Jack Malchance – Le Temple maudit, un jeu de plateforme dans un sanctuaire oublié.">
     <link rel="icon" type="image/svg+xml" href="./jack.svg">
     <title>Jack Malchance – Le Temple maudit</title>
-    <script type="module" crossorigin src="./assets/index-DbGZZsSk.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CWeQPDek.css">
+    <script type="module" crossorigin src="./assets/index-CBHK4eSb.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CaX0nvtZ.css">
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" class="svg-library" aria-hidden="true">
@@ -25,6 +25,8 @@
       <symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H5m7-7-7 7 7 7"/></symbol>
       <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h15m-7-7 7 7-7 7"/></symbol>
       <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V5m-7 7 7-7 7 7"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15m-7-7 7 7 7-7"/></symbol>
+      <symbol id="i-lever" viewBox="0 0 24 24"><path d="M5 19h14M11 18l4-9"/><circle cx="16" cy="6" r="3"/></symbol>
       <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M6 9.5h1m4.5 0h1m4.5 0h1m-12 5h1m3.5 0h7.5"/></symbol>
       <symbol id="i-rotate" viewBox="0 0 24 24"><rect x="7" y="6" width="10" height="14" rx="1.5" transform="rotate(-32 12 13)"/><path d="M16 3a8 8 0 0 1 5 7m-3-1 3 2 2-3"/></symbol>
     </svg>
@@ -42,6 +44,7 @@
 
       <section id="stage" class="stage" data-mode="loading" aria-label="Plateau de jeu">
         <div class="game-canvas" id="game"></div>
+        <div class="interaction-hint" id="interaction-hint" role="status" hidden><kbd>E</kbd> Actionner le levier</div>
         <div class="shade"></div>
         <div class="hud">
           <div class="hud-lives">
@@ -89,7 +92,11 @@
             <button type="button" data-action="left" aria-label="Courir à gauche"><svg><use href="#i-left"></use></svg></button>
             <button type="button" data-action="right" aria-label="Courir à droite"><svg><use href="#i-right"></use></svg></button>
           </div>
-          <button type="button" class="touch-jump" data-action="jump" aria-label="Sauter"><svg><use href="#i-up"></use></svg></button>
+          <div class="touch-actions">
+            <button type="button" class="touch-use" id="touch-use" data-action="use" aria-label="Actionner le levier" hidden><svg><use href="#i-lever"></use></svg></button>
+            <button type="button" data-action="down" aria-label="S’accroupir ou descendre"><svg><use href="#i-down"></use></svg></button>
+            <button type="button" class="touch-jump" data-action="jump" aria-label="Sauter ou grimper"><svg><use href="#i-up"></use></svg></button>
+          </div>
         </div>
 
         <div class="rotate" aria-live="polite">
@@ -104,6 +111,8 @@
           <div class="legend-title"><svg><use href="#i-keyboard"></use></svg> Commandes</div>
           <div class="legend-action"><kbd>←</kbd><kbd>→</kbd><span>Courir</span></div>
           <div class="legend-action"><kbd>Espace</kbd><span>Sauter</span></div>
+          <div class="legend-action"><kbd>↑</kbd><kbd>↓</kbd><span>Grimper / se baisser</span></div>
+          <div class="legend-action"><kbd>E</kbd><span>Levier</span></div>
           <div class="legend-action"><kbd>P</kbd><span>Pause</span></div>
         </div>
         <div class="level-name"><svg><use href="#i-idol"></use></svg><span id="level-name">Sanctuaire de jade</span></div>
