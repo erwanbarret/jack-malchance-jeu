@@ -7,8 +7,8 @@
     <meta name="description" content="Jack Malchance – Le Temple maudit, un jeu de plateforme dans un sanctuaire oublié.">
     <link rel="icon" type="image/svg+xml" href="./jack.svg">
     <title>Jack Malchance – Le Temple maudit</title>
-    <script type="module" crossorigin src="./assets/index-CRQ8qnHE.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DWyGRLHY.css">
+    <script type="module" crossorigin src="./assets/index-CTGzxMKz.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C0T8JSnS.css">
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" class="svg-library" aria-hidden="true">
@@ -44,8 +44,11 @@
         <div class="game-canvas" id="game"></div>
         <div class="shade"></div>
         <div class="hud">
-          <div class="pill life-meter" id="lives" role="img" aria-label="3 vies sur 3">
-            <svg class="heart"><use href="#i-heart"></use></svg><svg class="heart"><use href="#i-heart"></use></svg><svg class="heart"><use href="#i-heart"></use></svg>
+          <div class="hud-lives">
+            <div class="pill life-meter" id="lives" role="img" aria-label="3 vies sur 3">
+              <svg class="heart"><use href="#i-heart"></use></svg><svg class="heart"><use href="#i-heart"></use></svg><svg class="heart"><use href="#i-heart"></use></svg>
+            </div>
+            <span class="cheat-status" id="cheat-status" role="status" hidden>Triche active</span>
           </div>
           <div class="counters">
             <div class="pill metric"><svg class="gold"><use href="#i-coin"></use></svg><span><span class="metric-label">SCORE</span><strong id="score">0000</strong></span></div>
@@ -66,6 +69,13 @@
             <p class="eyebrow"><span></span> Chapitre 01</p>
             <h2 id="result-title"></h2>
             <p id="result-copy"></p>
+            <div class="cheat-settings" id="cheat-settings" hidden>
+              <button type="button" class="cheat-toggle" id="cheat" aria-pressed="false" aria-describedby="cheat-help">
+                Mode triche
+                <span class="cheat-switch" aria-hidden="true"></span>
+              </button>
+              <p id="cheat-help">Vies protégées, sauts répétés en plein vol et retour sur la dernière plateforme après une chute.</p>
+            </div>
             <div class="result-actions">
               <button type="button" class="primary" id="resume"><svg><use href="#i-play"></use></svg>Reprendre</button>
               <button type="button" class="secondary" id="restart">Rejouer</button>
